@@ -1,0 +1,22 @@
+<h1>Aulas</h1>
+
+<% if (aulas.length === 0) { %>
+  <p>Nenhuma aula cadastrada.</p>
+<% } else { %>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr><th>#</th><th>Título</th><th>Data</th><th>Vagas</th><th>Studio</th></tr>
+    </thead>
+    <tbody>
+      <% aulas.forEach(function (a) { %>
+        <tr>
+          <td>#<%= a.id %></td>
+          <td><%= a.titulo %></td>
+          <td><%= a.data %></td>
+          <td><%= a.vagas %></td>
+          <td><%= a.studio ? a.studio.nome : "—" %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

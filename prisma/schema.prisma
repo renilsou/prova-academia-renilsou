@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Studio {
+  id     Int    @id @default(autoincrement())
+  nome   String
+  bairro String
+  aulas  Aula[]
+}
+
+model Aula {
+  id         Int         @id @default(autoincrement())
+  titulo     String
+  data       String
+  vagas      Int
+  studioId   Int
+  studio     Studio      @relation(fields: [studioId], references: [id])
+  matriculas Matricula[]
+}
+
+model Aluno {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  matriculas Matricula[]
+}
+
+model Matricula {
+  id      Int   @id @default(autoincrement())
+  alunoId Int
+  aulaId  Int
+  aluno   Aluno @relation(fields: [alunoId], references: [id])
+  aula    Aula  @relation(fields: [aulaId], references: [id])
+
+  @@unique([alunoId, aulaId])
+}
