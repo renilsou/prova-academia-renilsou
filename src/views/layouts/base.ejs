@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= typeof titulo !== "undefined" ? titulo : "Academia" %></title>
+  <style>
+    :root { --cor: #0f766e; --fundo: #f4f6f8; --texto: #1f2933; --borda: #d8dee4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.5; }
+    a { color: var(--cor); }
+    nav { background: var(--cor); padding: 14px 24px; }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 800px; margin: 24px auto; padding: 0 16px; }
+    h1 { margin: 0 0 16px; font-size: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--borda); }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--borda); }
+    th { background: var(--cor); color: #fff; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f9fafb; }
+    tbody tr:hover { background: #e6f4f1; }
+  </style>
 </head>
 <body>
   <nav><a href="/aulas">Aulas</a></nav>
